@@ -19,9 +19,7 @@ function SelectTrigger({ className, children, ...props }) {
       {...props}
     >
       {children}
-      <SelectPrimitive.Icon asChild>
-        <ChevronDown className="size-4 opacity-50" />
-      </SelectPrimitive.Icon>
+      <SelectPrimitive.Icon render={<ChevronDown className="size-4 opacity-50" />} />
     </SelectPrimitive.Trigger>
   );
 }

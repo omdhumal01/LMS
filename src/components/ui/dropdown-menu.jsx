@@ -8,8 +8,21 @@ function DropdownMenu({ ...props }) {
   return <MenuPrimitive.Root {...props} />;
 }
 
-function DropdownMenuTrigger({ className, ...props }) {
-  return <MenuPrimitive.Trigger className={cn("outline-none", className)} {...props} />;
+function DropdownMenuTrigger({ className, asChild, children, ...props }) {
+  if (asChild && React.isValidElement(children)) {
+    return (
+      <MenuPrimitive.Trigger
+        className={cn("outline-none", className)}
+        render={children}
+        {...props}
+      />
+    );
+  }
+  return (
+    <MenuPrimitive.Trigger className={cn("outline-none", className)} {...props}>
+      {children}
+    </MenuPrimitive.Trigger>
+  );
 }
 
 function DropdownMenuContent({ className, sideOffset = 4, ...props }) {
@@ -28,15 +41,28 @@ function DropdownMenuContent({ className, sideOffset = 4, ...props }) {
   );
 }
 
-function DropdownMenuItem({ className, ...props }) {
+function DropdownMenuItem({ className, asChild, children, ...props }) {
+  if (asChild && React.isValidElement(children)) {
+    return (
+      <MenuPrimitive.Item
+        className={cn(
+          "relative flex cursor-pointer select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none transition-colors hover:bg-accent hover:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+          className
+        )}
+        render={children}
+        {...props}
+      />
+    );
+  }
   return (
     <MenuPrimitive.Item
       className={cn(
         "relative flex cursor-pointer select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none transition-colors hover:bg-accent hover:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
         className
       )}
-      {...props}
-    />
+      {...props}>
+      {children}
+    </MenuPrimitive.Item>
   );
 }
 
