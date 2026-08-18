@@ -1,12 +1,27 @@
 "use client";
 
+import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { Separator } from "@/components/ui/separator";
 
+import { useAccessControl } from "@/context/access-control-context";
+
 export function SecondaryNav({ title = "Courses", sections = [] }) {
   const pathname = usePathname();
+  const { canAccessRoute, isHydrated } = useAccessControl();
+
+  // Filter sections by accessible item routes
+  const visibleSections = React.useMemo(() => {
+    if (!isHydrated) return sections;
+    return sections
+      .map((section) => ({
+        ...section,
+        items: section.items.filter((item) => canAccessRoute(item.url)),
+      }))
+      .filter((section) => section.items.length > 0);
+  }, [sections, isHydrated, canAccessRoute]);
 
   return (
     <div className="border-b bg-muted/20 px-4 py-3 sm:px-6">
@@ -25,7 +40,7 @@ export function SecondaryNav({ title = "Courses", sections = [] }) {
       {/* Secondary Navigation Groups - Horizontal Scrollable Wrapper */}
       <div className="no-scrollbar flex overflow-x-auto py-1 text-sm">
         <div className="flex flex-nowrap items-center gap-4 sm:gap-6 min-w-max">
-          {sections.map((section, idx) => (
+          {visibleSections.map((section, idx) => (
             <div key={section.title} className="flex items-center gap-3 sm:gap-4">
               {idx > 0 && <Separator orientation="vertical" className="h-6" />}
               <div>

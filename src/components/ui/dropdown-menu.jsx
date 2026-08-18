@@ -49,10 +49,24 @@ function DropdownMenuSeparator({ className, ...props }) {
   );
 }
 
+function DropdownMenuLabel({ className, inset, ...props }) {
+  return (
+    <div
+      className={cn(
+        "px-2 py-1.5 text-xs font-semibold text-foreground",
+        inset && "pl-8",
+        className
+      )}
+      {...props}
+    />
+  );
+}
+
 export {
   DropdownMenu,
   DropdownMenuTrigger,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuLabel,
   DropdownMenuSeparator,
 };

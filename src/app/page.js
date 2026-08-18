@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -27,8 +29,13 @@ import {
   UserCheck,
   Users,
 } from "lucide-react";
+import { useAccessControl } from "@/context/access-control-context";
 
 export default function Home() {
+  const { canAccessRoute } = useAccessControl();
+  const canAccessRoles = canAccessRoute("/access-security/roles-permissions");
+  const canAccessCourses = canAccessRoute("/academics/courses/all");
+
   return (
     <div className="space-y-8 p-6">
       {/* Header */}
@@ -43,19 +50,23 @@ export default function Home() {
         </div>
 
         <div className="flex items-center gap-2">
-          <Button variant="outline" size="sm" asChild>
-            <Link href="/access-security/roles-permissions" className="gap-2">
-              <ShieldCheck className="size-4" />
-              Roles & Permissions
-            </Link>
-          </Button>
+          {canAccessRoles && (
+            <Button variant="outline" size="sm" asChild>
+              <Link href="/access-security/roles-permissions" className="inline-flex items-center gap-2 whitespace-nowrap">
+                <ShieldCheck className="size-4" />
+                Roles & Permissions
+              </Link>
+            </Button>
+          )}
 
-          <Button size="sm" asChild>
-            <Link href="/academics/courses/all" className="gap-2">
-              <Plus className="size-4" />
-              Manage Courses
-            </Link>
-          </Button>
+          {canAccessCourses && (
+            <Button size="sm" asChild>
+              <Link href="/academics/courses/all" className="inline-flex items-center gap-2 whitespace-nowrap">
+                <Plus className="size-4" />
+                Manage Courses
+              </Link>
+            </Button>
+          )}
         </div>
       </div>
 

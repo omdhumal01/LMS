@@ -1,5 +1,6 @@
 "use client";
 
+import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -219,8 +220,26 @@ const navSections = [
   },
 ];
 
+import { useAccessControl } from "@/context/access-control-context";
+
 export function AppSidebar() {
   const pathname = usePathname();
+  const { canAccessRoute, currentUser, currentRole, isHydrated } = useAccessControl();
+
+  // Filter sections and items based on permissions
+  const visibleSections = React.useMemo(() => {
+    if (!isHydrated) return navSections;
+
+    return navSections
+      .map((section) => {
+        const accessibleItems = section.items.filter((item) => canAccessRoute(item.url));
+        return {
+          ...section,
+          items: accessibleItems,
+        };
+      })
+      .filter((section) => section.items.length > 0);
+  }, [isHydrated, canAccessRoute]);
 
   return (
     <Sidebar collapsible="icon">
@@ -275,7 +294,7 @@ export function AppSidebar() {
 
       <SidebarContent>
 
-        {navSections.map((section, idx) => (
+        {visibleSections.map((section, idx) => (
           <SidebarGroup key={section.group || `group-${idx}`} className="px-2">
 
             {section.group && (
@@ -330,14 +349,14 @@ export function AppSidebar() {
 
             <SidebarMenuButton
               size="lg"
-              tooltip="Super Admin"
+              tooltip={`${currentUser?.name || "Super Admin"} (${currentRole?.name || "Super Admin"})`}
               className="w-full"
             >
 
               {/* Avatar */}
 
-              <div className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-                <User className="size-4" />
+              <div className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary font-bold text-xs">
+                {currentUser?.avatar || <User className="size-4" />}
               </div>
 
 
@@ -346,11 +365,11 @@ export function AppSidebar() {
               <div className="grid min-w-0 flex-1 text-left leading-tight">
 
                 <span className="truncate text-sm font-medium">
-                  Super Admin
+                  {currentUser?.name || "Super Admin"}
                 </span>
 
                 <span className="truncate text-xs text-muted-foreground">
-                  System Administrator
+                  {currentRole?.name || "System Administrator"}
                 </span>
 
               </div>

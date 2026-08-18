@@ -43,6 +43,7 @@ import {
   Plus,
   Search,
 } from "lucide-react";
+import { useAccessControl } from "@/context/access-control-context";
 
 // Mock Course Dataset
 const allCoursesData = [
@@ -145,6 +146,12 @@ export default function AllCoursesPage() {
     return matchesSearch && matchesCategory && matchesStatus;
   });
 
+  const { hasPermission } = useAccessControl();
+  const canCreate = hasPermission("academics", "courses", "create");
+  const canEdit = hasPermission("academics", "courses", "edit");
+  const canDelete = hasPermission("academics", "courses", "delete");
+  const canView = hasPermission("academics", "courses", "view");
+
   return (
     <div className="space-y-6">
       {/* Header & Primary Actions */}
@@ -158,10 +165,12 @@ export default function AllCoursesPage() {
           </p>
         </div>
 
-        <Button className="gap-2">
-          <Plus className="size-4" />
-          Create New Course
-        </Button>
+        {canCreate && (
+          <Button className="gap-2">
+            <Plus className="size-4" />
+            Create New Course
+          </Button>
+        )}
       </div>
 
       {/* Filter Toolbar */}
@@ -318,21 +327,31 @@ export default function AllCoursesPage() {
                         </Button>
                       </DropdownMenuTrigger>
                       <DropdownMenuContent align="end">
-                        <DropdownMenuItem asChild>
-                          <Link href="/academics/courses/details">
-                            View Course Details
-                          </Link>
-                        </DropdownMenuItem>
-                        <DropdownMenuItem>
-                          Edit Course Info
-                        </DropdownMenuItem>
-                        <DropdownMenuItem>
-                          Manage Curriculum
-                        </DropdownMenuItem>
-                        <DropdownMenuSeparator />
-                        <DropdownMenuItem className="text-destructive focus:text-destructive">
-                          Archive Course
-                        </DropdownMenuItem>
+                        {canView && (
+                          <DropdownMenuItem asChild>
+                            <Link href="/academics/courses/details">
+                              View Course Details
+                            </Link>
+                          </DropdownMenuItem>
+                        )}
+                        {canEdit && (
+                          <>
+                            <DropdownMenuItem>
+                              Edit Course Info
+                            </DropdownMenuItem>
+                            <DropdownMenuItem>
+                              Manage Curriculum
+                            </DropdownMenuItem>
+                          </>
+                        )}
+                        {canDelete && (
+                          <>
+                            <DropdownMenuSeparator />
+                            <DropdownMenuItem className="text-destructive focus:text-destructive">
+                              Archive Course
+                            </DropdownMenuItem>
+                          </>
+                        )}
                       </DropdownMenuContent>
                     </DropdownMenu>
                   </TableCell>

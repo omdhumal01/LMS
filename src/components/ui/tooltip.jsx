@@ -18,6 +18,8 @@ function Tooltip({
 }
 
 function TooltipTrigger({
+  // Prevent asChild from leaking to the DOM via base-ui Trigger
+  asChild: _asChild,
   ...props
 }) {
   return <TooltipPrimitive.Trigger data-slot="tooltip-trigger" {...props} />;
@@ -29,9 +31,13 @@ function TooltipContent({
   sideOffset = 4,
   align = "center",
   alignOffset = 0,
+  hidden = false,
   children,
   ...props
 }) {
+  // When hidden=true (e.g. sidebar is expanded), suppress the tooltip entirely
+  if (hidden) return null;
+
   return (
     <TooltipPrimitive.Portal>
       <TooltipPrimitive.Positioner
