@@ -5,29 +5,24 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 import {
+  Activity,
   Award,
-  BarChart3,
   Bell,
   BookOpen,
   Building2,
   Calendar,
-  CheckSquare,
-  ClipboardList,
-  Database,
-  FileSpreadsheet,
-  FileText,
+  Compass,
+  Globe,
   GraduationCap,
+  HeartHandshake,
   History,
-  Layers,
   LayoutDashboard,
   Lock,
-  MessageSquare,
-  PieChart,
-  Server,
+  Scale,
   Settings,
   ShieldCheck,
   Sliders,
-  TrendingUp,
+  Sparkles,
   User,
   UserCheck,
   UserPlus,
@@ -47,6 +42,8 @@ import {
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
 
+import { useAccessControl } from "@/context/access-control-context";
+
 const navSections = [
   {
     group: null,
@@ -59,77 +56,72 @@ const navSections = [
     ],
   },
   {
-    group: "PLATFORM",
-    items: [
-      {
-        title: "Organizations",
-        url: "/platform/organizations",
-        icon: Building2,
-      },
-      {
-        title: "Users & Roles",
-        url: "/platform/users-roles",
-        icon: Users,
-      },
-      {
-        title: "Academic Structure",
-        url: "/platform/academic-structure",
-        icon: GraduationCap,
-      },
-    ],
-  },
-  {
     group: "ACADEMICS",
     items: [
       {
-        title: "Courses",
-        url: "/academics/courses",
+        title: "Academics & Learning",
+        url: "/academics-learning",
         icon: BookOpen,
       },
       {
-        title: "Students",
-        url: "/academics/students",
-        icon: Users,
+        title: "Assessments & Exams",
+        url: "/assessments-exams",
+        icon: Award,
       },
       {
-        title: "Faculty",
-        url: "/academics/faculty",
+        title: "Student Development",
+        url: "/student-development",
+        icon: GraduationCap,
+      },
+      {
+        title: "Teacher Development",
+        url: "/teacher-development",
         icon: UserCheck,
-      },
-      {
-        title: "Batches & Sections",
-        url: "/academics/batches-sections",
-        icon: Layers,
-      },
-      {
-        title: "Enrollments",
-        url: "/academics/enrollments",
-        icon: UserPlus,
       },
     ],
   },
   {
-    group: "LEARNING",
+    group: "STUDENT & EXPERIENCE",
     items: [
       {
-        title: "Content",
-        url: "/learning/content",
-        icon: FileText,
+        title: "Events & Celebrations",
+        url: "/events-celebrations",
+        icon: Calendar,
       },
       {
-        title: "Assignments",
-        url: "/learning/assignments",
-        icon: ClipboardList,
+        title: "Sports & Physical Education",
+        url: "/sports-physical-education",
+        icon: Activity,
       },
       {
-        title: "Assessments",
-        url: "/learning/assessments",
-        icon: Award,
+        title: "Trips & Experiential Learning",
+        url: "/trips-experiential-learning",
+        icon: Compass,
       },
       {
-        title: "Results",
-        url: "/learning/results",
-        icon: BarChart3,
+        title: "Parent Engagement",
+        url: "/parent-engagement",
+        icon: HeartHandshake,
+      },
+    ],
+  },
+  {
+    group: "ADMISSIONS & OUTREACH",
+    items: [
+      {
+        title: "Admissions & Marketing",
+        url: "/admissions-marketing",
+        icon: UserPlus,
+      },
+      {
+        title: "Branding & Reputation",
+        url: "/branding-reputation",
+        icon: Sparkles,
+      },
+      {
+        title: "Community & Outreach",
+        url: "/community-outreach",
+        icon: Globe,
       },
     ],
   },
@@ -137,50 +129,40 @@ const navSections = [
     group: "OPERATIONS",
     items: [
       {
-        title: "Attendance",
-        url: "/academics-learning/attendance",
-        icon: CheckSquare,
+        title: "Operations & Administration",
+        url: "/operations-administration",
+        icon: Building2,
       },
       {
-        title: "Timetable",
-        url: "/operations/timetable",
-        icon: Calendar,
-      },
-      {
-        title: "Events",
-        url: "/operations/events",
-        icon: Bell,
-      },
-      {
-        title: "Communication",
-        url: "/operations/communication",
-        icon: MessageSquare,
+        title: "Infrastructure & Safety",
+        url: "/infrastructure-safety",
+        icon: ShieldCheck,
       },
     ],
   },
   {
-    group: "REPORTS & ANALYTICS",
+    group: "GOVERNANCE",
     items: [
       {
-        title: "Reports",
-        url: "/reports-analytics/reports",
-        icon: FileSpreadsheet,
-      },
-      {
-        title: "Analytics",
-        url: "/reports-analytics/analytics",
-        icon: PieChart,
-      },
-      {
-        title: "Performance",
-        url: "/reports-analytics/performance",
-        icon: TrendingUp,
+        title: "Compliance & Governance",
+        url: "/compliance-governance",
+        icon: Scale,
       },
     ],
   },
   {
-    group: "ACCESS & SECURITY",
+    group: "ADMINISTRATION",
     items: [
+      {
+        title: "Organizations",
+        url: "/platform/organizations",
+        icon: Building2,
+      },
+      {
+        title: "Users",
+        url: "/platform/users-roles",
+        icon: Users,
+      },
       {
         title: "Roles & Permissions",
         url: "/access-security/roles-permissions",
@@ -202,9 +184,9 @@ const navSections = [
     group: "SYSTEM",
     items: [
       {
-        title: "Settings",
-        url: "/settings",
-        icon: Settings,
+        title: "Notifications",
+        url: "/system/notifications",
+        icon: Bell,
       },
       {
         title: "Integrations",
@@ -212,15 +194,13 @@ const navSections = [
         icon: Sliders,
       },
       {
-        title: "System Configuration",
-        url: "/system/configuration",
-        icon: Server,
+        title: "System Settings",
+        url: "/settings",
+        icon: Settings,
       },
     ],
   },
 ];
-
-import { useAccessControl } from "@/context/access-control-context";
 
 export function AppSidebar() {
   const pathname = usePathname();
@@ -243,60 +223,41 @@ export function AppSidebar() {
 
   return (
     <Sidebar collapsible="icon">
-
       {/* ================= HEADER ================= */}
-
       <SidebarHeader className="px-2 py-2">
         <SidebarMenu>
           <SidebarMenuItem>
-
             <SidebarMenuButton
               asChild
               size="lg"
               tooltip="LMS Super Admin"
               className="w-full"
             >
-              <Link
-                href="/"
-                className="flex w-full items-center gap-3"
-              >
-
+              <Link href="/" className="flex w-full items-center gap-3">
                 {/* Logo */}
-
                 <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground">
                   <GraduationCap className="size-5" />
                 </div>
 
-
                 {/* Brand */}
-
                 <div className="grid min-w-0 flex-1 text-left leading-tight">
-
                   <span className="truncate text-sm font-semibold">
                     LMS Super Admin
                   </span>
-
                   <span className="truncate text-xs text-muted-foreground">
                     Management Console
                   </span>
-
                 </div>
-
               </Link>
             </SidebarMenuButton>
-
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarHeader>
 
-
       {/* ================= CONTENT ================= */}
-
       <SidebarContent>
-
         {visibleSections.map((section, idx) => (
           <SidebarGroup key={section.group || `group-${idx}`} className="px-2">
-
             {section.group && (
               <SidebarGroupLabel className="px-2 text-[11px] font-medium uppercase tracking-wider text-muted-foreground/70">
                 {section.group}
@@ -332,56 +293,37 @@ export function AppSidebar() {
                 })}
               </SidebarMenu>
             </SidebarGroupContent>
-
           </SidebarGroup>
         ))}
-
       </SidebarContent>
 
-
       {/* ================= FOOTER ================= */}
-
       <SidebarFooter className="px-2 py-2 border-t border-sidebar-border/50">
-
         <SidebarMenu>
-
           <SidebarMenuItem>
-
             <SidebarMenuButton
               size="lg"
               tooltip={`${currentUser?.name || "Super Admin"} (${currentRole?.name || "Super Admin"})`}
               className="w-full"
             >
-
               {/* Avatar */}
-
               <div className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary font-bold text-xs">
                 {currentUser?.avatar || <User className="size-4" />}
               </div>
 
-
               {/* User Information */}
-
               <div className="grid min-w-0 flex-1 text-left leading-tight">
-
                 <span className="truncate text-sm font-medium">
                   {currentUser?.name || "Super Admin"}
                 </span>
-
                 <span className="truncate text-xs text-muted-foreground">
                   {currentRole?.name || "System Administrator"}
                 </span>
-
               </div>
-
             </SidebarMenuButton>
-
           </SidebarMenuItem>
-
         </SidebarMenu>
-
       </SidebarFooter>
-
     </Sidebar>
   );
 }

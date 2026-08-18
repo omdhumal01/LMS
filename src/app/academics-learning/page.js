@@ -1,214 +1,119 @@
 "use client";
 
+import * as React from "react";
 import Link from "next/link";
-
-import {
-  ArrowRight,
-  BookOpen,
-  Brain,
-  ClipboardList,
-  GraduationCap,
-  Library,
-  Target,
-  TrendingUp,
-  Users,
-} from "lucide-react";
-
-const quickAccess = [
-  {
-    title: "My Classes",
-    description: "View your classes and subjects",
-    href: "/academics-learning/classes",
-    icon: Users,
-  },
-  {
-    title: "Today's Lessons",
-    description: "See today's learning schedule",
-    href: "/academics-learning/lessons",
-    icon: GraduationCap,
-  },
-  {
-    title: "Assignments",
-    description: "View pending and completed work",
-    href: "/academics-learning/assignments",
-    icon: ClipboardList,
-  },
-  {
-    title: "My Progress",
-    description: "Track your academic progress",
-    href: "/academics-learning/progress",
-    icon: TrendingUp,
-  },
-];
-
-const sections = [
-  {
-    title: "Learning",
-    items: [
-      {
-        title: "Curriculum",
-        description: "Explore subjects, topics and learning outcomes",
-        href: "/academics-learning/curriculum",
-        icon: BookOpen,
-      },
-      {
-        title: "Learning Materials",
-        description: "Access notes, videos and study resources",
-        href:"/academics-learning/learning-materials",
-        icon: Library,
-      },
-    ],
-  },
-  {
-    title: "Development",
-    items: [
-      {
-        title: "Skills & Competencies",
-        description: "Track your skills and competencies",
-        href: "/academics-learning/skills",
-        icon: Target,
-      },
-      {
-        title: "Personalized Learning",
-        description: "View your personalized learning plan",
-        href: "/academics-learning/personalized",
-        icon: Brain,
-      },
-    ],
-  },
-  {
-    title: "Progress",
-    items: [
-      {
-        title: "Academic Progress",
-        description: "Monitor your academic performance",
-        href: "/academics-learning/progress",
-        icon: TrendingUp,
-      },
-      {
-        title: "Attendance & Engagement",
-        description: "Track attendance and participation",
-        href: "/academics-learning/attendance",
-        icon: Users,
-      },
-    ],
-  },
-];
+import { Search, ChevronRight, BookOpen } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import { Card, CardTitle, CardDescription } from "@/components/ui/card";
+import { ACADEMICS_CONFIG, ICON_MAP } from "@/lib/academics-learning-config";
 
 export default function AcademicsLearningPage() {
+  const [searchQuery, setSearchQuery] = React.useState("");
+
+  const filteredCategories = React.useMemo(() => {
+    const query = searchQuery.trim().toLowerCase();
+    if (!query) return ACADEMICS_CONFIG.categories;
+
+    return ACADEMICS_CONFIG.categories
+      .map((cat) => {
+        const matchingSubs = cat.submodules.filter((sub) => {
+          return (
+            sub.name.toLowerCase().includes(query) ||
+            sub.description.toLowerCase().includes(query)
+          );
+        });
+
+        return {
+          ...cat,
+          submodules: matchingSubs,
+        };
+      })
+      .filter((cat) => cat.submodules.length > 0);
+  }, [searchQuery]);
+
   return (
-    <main className="space-y-8 p-6">
-
+    <div className="flex-1 space-y-6 p-6">
       {/* Header */}
-      <div>
-        <h1 className="text-2xl font-semibold tracking-tight">
-          Academics & Learning
-        </h1>
-
-        <p className="mt-1 text-sm text-muted-foreground">
-          Everything you need to manage and track your learning.
+      <div className="flex flex-col gap-1">
+        <div className="flex items-center gap-2">
+          <BookOpen className="size-6 text-primary" />
+          <h1 className="text-2xl font-bold tracking-tight text-foreground">
+            {ACADEMICS_CONFIG.title}
+          </h1>
+        </div>
+        <p className="text-sm text-muted-foreground">
+          {ACADEMICS_CONFIG.description}
         </p>
       </div>
 
-      {/* Quick Access */}
-      <section>
-        <div className="mb-4">
-          <h2 className="text-sm font-semibold">
-            Quick Access
-          </h2>
-
-          <p className="text-sm text-muted-foreground">
-            Frequently used areas
-          </p>
-        </div>
-
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {quickAccess.map((item) => {
-            const Icon = item.icon;
-
-            return (
-              <Link
-                key={item.title}
-                href={item.href}
-                className="group rounded-xl border bg-card p-5 transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-sm"
-              >
-                <div className="flex items-center justify-between">
-
-                  <div className="flex size-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                    <Icon className="size-5" />
-                  </div>
-
-                  <ArrowRight className="size-4 text-muted-foreground transition-transform group-hover:translate-x-1" />
-
-                </div>
-
-                <h3 className="mt-4 font-medium">
-                  {item.title}
-                </h3>
-
-                <p className="mt-1 text-sm text-muted-foreground">
-                  {item.description}
-                </p>
-              </Link>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* Sections */}
-      <div className="grid gap-6 lg:grid-cols-2">
-
-        {sections.map((section) => (
-          <section
-            key={section.title}
-            className="rounded-xl border bg-card p-5"
-          >
-
-            <h2 className="mb-2 font-semibold">
-              {section.title}
-            </h2>
-
-            <div className="divide-y">
-
-              {section.items.map((item) => {
-                const Icon = item.icon;
-
-                return (
-                  <Link
-                    key={item.title}
-                    href={item.href}
-                    className="group flex items-center gap-4 py-4"
-                  >
-
-                    <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-muted">
-                      <Icon className="size-5" />
-                    </div>
-
-                    <div className="min-w-0 flex-1">
-
-                      <p className="font-medium">
-                        {item.title}
-                      </p>
-
-                      <p className="mt-0.5 text-sm text-muted-foreground">
-                        {item.description}
-                      </p>
-
-                    </div>
-
-                    <ArrowRight className="size-4 text-muted-foreground transition-transform group-hover:translate-x-1" />
-
-                  </Link>
-                );
-              })}
-
-            </div>
-
-          </section>
-        ))}
-
+      {/* Search Input */}
+      <div className="relative max-w-md">
+        <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+        <Input
+          type="search"
+          placeholder="Search submodules..."
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+          className="h-9 pl-9 text-sm"
+        />
       </div>
 
-    </main>
+      {/* Submodule Categories & Cards */}
+      {filteredCategories.length > 0 ? (
+        <div className="space-y-6">
+          {filteredCategories.map((category) => (
+            <div key={category.id} className="space-y-3">
+              <div className="flex items-center gap-2 border-b pb-1.5">
+                <h2 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                  {category.name}
+                </h2>
+                <span className="rounded-full bg-muted px-2 py-0.5 text-[10px] font-semibold text-muted-foreground">
+                  {category.submodules.length}
+                </span>
+              </div>
+
+              <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+                {category.submodules.map((submodule) => {
+                  const Icon = ICON_MAP[submodule.iconName] || BookOpen;
+                  return (
+                    <Link
+                      key={submodule.slug}
+                      href={`/academics-learning/${submodule.slug}`}
+                      className="group block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-lg"
+                    >
+                      <Card className="h-full transition-all duration-150 hover:border-primary/50 hover:bg-muted/30 hover:shadow-xs p-4 flex flex-col justify-between">
+                        <div className="flex items-start gap-3">
+                          <div className="flex size-9 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+                            <Icon className="size-4" />
+                          </div>
+
+                          <div className="min-w-0 flex-1 space-y-1">
+                            <CardTitle className="text-sm font-semibold leading-snug tracking-tight text-foreground line-clamp-1">
+                              {submodule.name}
+                            </CardTitle>
+                            <CardDescription className="text-xs text-muted-foreground line-clamp-2 leading-relaxed">
+                              {submodule.description}
+                            </CardDescription>
+                          </div>
+
+                          <ChevronRight className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-foreground mt-0.5" />
+                        </div>
+                      </Card>
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <div className="flex min-h-[220px] flex-col items-center justify-center rounded-lg border border-dashed p-8 text-center">
+          <p className="text-sm font-medium text-foreground">No submodules found</p>
+          <p className="mt-1 text-xs text-muted-foreground">
+            No submodules match &ldquo;{searchQuery}&rdquo;. Try a different search term.
+          </p>
+        </div>
+      )}
+    </div>
   );
 }
