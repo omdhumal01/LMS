@@ -9,8 +9,11 @@ function Dialog({ ...props }) {
   return <DialogPrimitive.Root {...props} />;
 }
 
-function DialogTrigger({ ...props }) {
-  return <DialogPrimitive.Trigger {...props} />;
+function DialogTrigger({ asChild, children, ...props }) {
+  if (asChild && React.isValidElement(children)) {
+    return <DialogPrimitive.Trigger render={children} {...props} />;
+  }
+  return <DialogPrimitive.Trigger {...props}>{children}</DialogPrimitive.Trigger>;
 }
 
 function DialogPortal({ ...props }) {

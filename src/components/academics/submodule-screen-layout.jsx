@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
+import { useRouter, usePathname, useSearchParams } from "next/navigation";
 import {
   ArrowLeft,
   BookOpen,
@@ -31,6 +32,9 @@ import {
   BookmarkCheck,
   FlaskConical,
   Presentation,
+  MoreVertical,
+  Archive,
+  History,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -38,12 +42,41 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Input } from "@/components/ui/input";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { ICON_MAP } from "@/lib/academics-learning-config";
 
+import { CurriculumPlanningScreen } from "./screens/curriculum-planning";
+import { AcademicCalendarScreen } from "./screens/academic-calendar";
+import { CurriculumEnrichmentScreen } from "./screens/curriculum-enrichment";
+import { LessonDeliveryScreen } from "./screens/lesson-delivery";
+import { SubjectSpecificActivitiesScreen } from "./screens/subject-specific-activities";
+import { AcademicContentCreationScreen } from "./screens/academic-content-creation";
+import { AcademicInnovationScreen } from "./screens/academic-innovation";
+import { DigitalSmartLearningScreen } from "./screens/digital-smart-learning";
+import { PersonalizedLearningScreen } from "./screens/personalized-learning";
+import { SkillIntegrationScreen } from "./screens/skill-integration";
+import { ResearchKnowledgeScreen } from "./screens/research-knowledge";
+import { MonitoringLearningProgressScreen } from "./screens/monitoring-learning-progress";
+
 export function SubmoduleScreenLayout({ submodule }) {
-  const [activeScreenId, setActiveScreenId] = React.useState(
-    submodule.screens[0]?.id || "overview"
-  );
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+
+  const tabParam = searchParams.get("tab");
+  const defaultTab = submodule.screens[0]?.id || "overview";
+  const activeScreenId = submodule.screens.some(s => s.id === tabParam) ? tabParam : defaultTab;
+
+  const handleTabChange = (val) => {
+    const params = new URLSearchParams(searchParams);
+    params.set("tab", val);
+    router.push(`${pathname}?${params.toString()}`);
+  };
 
   const Icon = (submodule.iconName && ICON_MAP[submodule.iconName]) || BookOpen;
 
@@ -81,23 +114,31 @@ export function SubmoduleScreenLayout({ submodule }) {
           </div>
         </div>
 
-        {/* Action Button */}
-        <div className="flex items-center gap-2">
-          <Button size="sm" variant="outline" className="h-8 gap-1.5 text-xs">
-            <Download className="size-3.5" />
-            Export Data
-          </Button>
-          <Button size="sm" className="h-8 gap-1.5 text-xs">
-            <Plus className="size-3.5" />
-            New Item
-          </Button>
-        </div>
+        {/* Contextual Action Buttons */}
+        {submodule.slug === "curriculum-planning-structuring" && (
+          <div className="flex items-center gap-2">
+            <Button size="sm" className="h-8 text-xs bg-amber-100 text-amber-700 hover:bg-amber-200 hover:text-amber-800 border border-amber-200">
+              <CheckCircle2 className="mr-1.5 size-3.5" />
+              Review Queue
+              <Badge className="ml-1.5 rounded-full bg-amber-500 text-[9px] text-white px-1.5 py-0 h-4 min-w-4 flex items-center justify-center">3</Badge>
+            </Button>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="outline" size="icon" className="h-8 w-8"><MoreVertical className="size-4" /></Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                <DropdownMenuItem><Archive className="mr-2 size-3.5" /> View Archived</DropdownMenuItem>
+                <DropdownMenuItem><History className="mr-2 size-3.5" /> View Version History</DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </div>
+        )}
       </div>
 
       {/* Screen Navigation Tabs */}
       <Tabs
         value={activeScreenId}
-        onValueChange={setActiveScreenId}
+        onValueChange={handleTabChange}
         className="w-full space-y-5"
       >
         <div className="border-b">
@@ -106,7 +147,7 @@ export function SubmoduleScreenLayout({ submodule }) {
               <TabsTrigger
                 key={screen.id}
                 value={screen.id}
-                className="h-9 rounded-none border-b-2 border-transparent px-3 text-xs font-medium data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:text-primary data-[state=active]:shadow-none"
+                className="h-9 rounded-none border-b-2 border-transparent px-3 text-xs font-medium data-[active]:border-primary data-[active]:bg-transparent data-[active]:text-primary data-[active]:shadow-none hover:text-primary transition-colors"
               >
                 {screen.name}
               </TabsTrigger>
@@ -126,41 +167,43 @@ export function SubmoduleScreenLayout({ submodule }) {
 
 function getScreenContent(submodule, screen) {
   if (submodule.slug === "curriculum-planning-structuring") {
-    return <CurriculumPlanningDemoScreen screen={screen} />;
+    return <CurriculumPlanningScreen screen={screen} />;
   }
   if (submodule.slug === "academic-calendar-execution") {
-    return <AcademicCalendarContent submodule={submodule} screen={screen} />;
+    return <AcademicCalendarScreen screen={screen} />;
   }
   if (submodule.slug === "curriculum-enrichment-reading") {
-    return <CurriculumEnrichmentContent submodule={submodule} screen={screen} />;
+    return <CurriculumEnrichmentScreen screen={screen} />;
   }
   if (submodule.slug === "lesson-delivery-classroom-teaching") {
-    return <LessonDeliveryContent submodule={submodule} screen={screen} />;
+    return <LessonDeliveryScreen screen={screen} />;
   }
   if (submodule.slug === "subject-specific-academic-activities") {
-    return <SubjectSpecificContent submodule={submodule} screen={screen} />;
-  }
-  if (submodule.slug === "academic-innovation-pedagogy") {
-    return <AcademicInnovationContent submodule={submodule} screen={screen} />;
+    return <SubjectSpecificActivitiesScreen screen={screen} />;
   }
   if (submodule.slug === "academic-content-creation") {
-    return <AcademicContentCreationContent submodule={submodule} screen={screen} />;
+    return <AcademicContentCreationScreen screen={screen} />;
+  }
+  if (submodule.slug === "academic-innovation-experimentation" || submodule.slug === "academic-innovation-pedagogy") {
+    return <AcademicInnovationScreen screen={screen} />;
   }
   if (submodule.slug === "digital-smart-learning") {
-    return <DigitalSmartLearningContent submodule={submodule} screen={screen} />;
+    return <DigitalSmartLearningScreen screen={screen} />;
   }
   if (submodule.slug === "personalized-differentiated-learning") {
-    return <PersonalizedLearningContent submodule={submodule} screen={screen} />;
+    return <PersonalizedLearningScreen screen={screen} />;
   }
   if (submodule.slug === "skill-integration-academics") {
-    return <SkillIntegrationContent submodule={submodule} screen={screen} />;
+    return <SkillIntegrationScreen screen={screen} />;
   }
-  if (submodule.slug === "research-knowledge-building") {
-    return <ResearchKnowledgeContent submodule={submodule} screen={screen} />;
+  if (submodule.slug === "research-knowledge-building" || submodule.slug === "research-knowledge-creation") {
+    return <ResearchKnowledgeScreen screen={screen} />;
   }
   if (submodule.slug === "monitoring-learning-progress") {
-    return <MonitoringProgressContent submodule={submodule} screen={screen} />;
+    return <MonitoringLearningProgressScreen screen={screen} />;
   }
+
+  // Fallback for submodules not yet individually extracted
   return <GenericScreenContent submodule={submodule} screen={screen} />;
 }
 

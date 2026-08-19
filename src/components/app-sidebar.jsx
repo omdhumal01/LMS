@@ -44,7 +44,7 @@ import {
 
 import { useAccessControl } from "@/context/access-control-context";
 
-const navSections = [
+const superAdminNavigation = [
   {
     group: null,
     items: [
@@ -74,21 +74,6 @@ const navSections = [
         icon: GraduationCap,
       },
       {
-        title: "Teacher Development",
-        url: "/teacher-development",
-        icon: UserCheck,
-      },
-    ],
-  },
-  {
-    group: "STUDENT & EXPERIENCE",
-    items: [
-      {
-        title: "Events & Celebrations",
-        url: "/events-celebrations",
-        icon: Calendar,
-      },
-      {
         title: "Sports & Physical Education",
         url: "/sports-physical-education",
         icon: Activity,
@@ -99,34 +84,39 @@ const navSections = [
         icon: Compass,
       },
       {
-        title: "Parent Engagement",
-        url: "/parent-engagement",
-        icon: HeartHandshake,
+        title: "Teacher Development",
+        url: "/teacher-development",
+        icon: UserCheck,
       },
     ],
   },
   {
-    group: "ADMISSIONS & OUTREACH",
+    group: "PEOPLE & COMMUNICATION",
     items: [
       {
-        title: "Admissions & Marketing",
-        url: "/admissions-marketing",
-        icon: UserPlus,
-      },
-      {
-        title: "Branding & Reputation",
-        url: "/branding-reputation",
-        icon: Sparkles,
+        title: "Parent Engagement",
+        url: "/parent-engagement",
+        icon: HeartHandshake,
       },
       {
         title: "Community & Outreach",
         url: "/community-outreach",
         icon: Globe,
       },
+      {
+        title: "Events & Celebrations",
+        url: "/events-celebrations",
+        icon: Calendar,
+      },
+      {
+        title: "Admissions & Marketing",
+        url: "/admissions-marketing",
+        icon: UserPlus,
+      },
     ],
   },
   {
-    group: "OPERATIONS",
+    group: "MANAGEMENT",
     items: [
       {
         title: "Operations & Administration",
@@ -134,69 +124,19 @@ const navSections = [
         icon: Building2,
       },
       {
-        title: "Infrastructure & Safety",
-        url: "/infrastructure-safety",
-        icon: ShieldCheck,
-      },
-    ],
-  },
-  {
-    group: "GOVERNANCE",
-    items: [
-      {
         title: "Compliance & Governance",
         url: "/compliance-governance",
         icon: Scale,
       },
-    ],
-  },
-  {
-    group: "ADMINISTRATION",
-    items: [
       {
-        title: "Organizations",
-        url: "/platform/organizations",
-        icon: Building2,
-      },
-      {
-        title: "Users",
-        url: "/platform/users-roles",
-        icon: Users,
-      },
-      {
-        title: "Roles & Permissions",
-        url: "/access-security/roles-permissions",
+        title: "Infrastructure & Safety",
+        url: "/infrastructure-safety",
         icon: ShieldCheck,
       },
       {
-        title: "Access Control",
-        url: "/access-security/access-control",
-        icon: Lock,
-      },
-      {
-        title: "Audit Logs",
-        url: "/access-security/audit-logs",
-        icon: History,
-      },
-    ],
-  },
-  {
-    group: "SYSTEM",
-    items: [
-      {
-        title: "Notifications",
-        url: "/system/notifications",
-        icon: Bell,
-      },
-      {
-        title: "Integrations",
-        url: "/system/integrations",
-        icon: Sliders,
-      },
-      {
-        title: "System Settings",
-        url: "/settings",
-        icon: Settings,
+        title: "Branding & Reputation",
+        url: "/branding-reputation",
+        icon: Sparkles,
       },
     ],
   },
@@ -208,9 +148,9 @@ export function AppSidebar() {
 
   // Filter sections and items based on permissions
   const visibleSections = React.useMemo(() => {
-    if (!isHydrated) return navSections;
+    if (!isHydrated) return superAdminNavigation;
 
-    return navSections
+    return superAdminNavigation
       .map((section) => {
         const accessibleItems = section.items.filter((item) => canAccessRoute(item.url));
         return {

@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "agent-harnesses": {
+      "command": "uvx",
+      "args": [
+        "agent-harnesses-mcp"
+      ]
+    }
+  }
+}

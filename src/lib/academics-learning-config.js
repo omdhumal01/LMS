@@ -43,9 +43,10 @@ export const ACADEMICS_CONFIG = {
           iconName: "BookOpen",
           screens: [
             { id: "overview", name: "Overview", description: "Comprehensive summary of curriculum plans and active structures." },
-            { id: "curriculum-planning", name: "Curriculum Planning", description: "Annual and term-wise curriculum roadmap and planning goals." },
-            { id: "curriculum-structure", name: "Curriculum Structure", description: "Hierarchical course outlines, units, modules, and credit weights." },
-            { id: "curriculum-mapping", name: "Curriculum Mapping", description: "Alignment matrix linking course outcomes to national standards." },
+            { id: "curriculum-frameworks", name: "Curriculum Frameworks", description: "Manage and review institutional curriculum frameworks." },
+            { id: "planning", name: "Planning", description: "Monitor curriculum planning progress across departments." },
+            { id: "structure", name: "Structure", description: "Hierarchical course outlines, units, modules, and credit weights." },
+            { id: "mapping", name: "Mapping", description: "Alignment matrix linking course outcomes to national standards." },
             { id: "templates", name: "Templates", description: "Standard syllabus, lesson framework, and curriculum templates." },
           ],
         },
