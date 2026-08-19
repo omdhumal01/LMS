@@ -64,6 +64,14 @@ import { ResearchKnowledgeScreen } from "./screens/research-knowledge";
 import { MonitoringLearningProgressScreen } from "./screens/monitoring-learning-progress";
 
 export function SubmoduleScreenLayout({ submodule }) {
+  return (
+    <React.Suspense fallback={<div className="flex-1 p-6 flex items-center justify-center text-sm text-muted-foreground">Loading...</div>}>
+      <SubmoduleScreenContent submodule={submodule} />
+    </React.Suspense>
+  );
+}
+
+function SubmoduleScreenContent({ submodule }) {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
